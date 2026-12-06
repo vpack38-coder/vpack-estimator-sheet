@@ -665,6 +665,17 @@
         .history-section .preset-btn { font-size: 0.68rem; padding: 2px 6px !important; }
         .history-section details { font-size: 0.74rem !important; }
     </style>
+    <style>
+        .hist-tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 6px; font-size:0.76rem; }
+        .hist-tools input { width:320px; height:26px; padding:2px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem; text-align:left; }
+        .hist-sort-hint { color:#64748b; }
+        .hist-sort-label { color:#0369a1; font-weight:bold; }
+        .history-table th.hist-sortable { cursor:pointer; user-select:none; white-space:nowrap; }
+        .history-table th.hist-sortable:hover { background:#e0f2fe; }
+        .history-table th.hist-sortable.sorted { background:#dbeafe; color:#1e40af; }
+        .history-table th .sort-ind { font-size:0.7em; color:#94a3b8; }
+        .history-table th.sorted .sort-ind { color:#1d4ed8; }
+    </style>
     <style>#jobTicketPrintArea, #jobTicketPrintArea * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style>
 </head>
 <body>
@@ -682,7 +693,7 @@
 
 <div class="container">
     <div class="version-badge-row">
-        <div class="system-version-badge" title="v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.5.0 — ระบบงานแผ่น Digital</div>
+        <div class="system-version-badge" title="v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.6.0 — ระบบงานแผ่น Digital</div>
     </div>
     <div class="main-tabs">
         <button type="button" class="tab-btn active" id="viewBtnCalc" onclick="showView('calc')">📄 ประเมินราคางานแผ่น Digital (Ricoh Pro C7200x)</button>
@@ -1213,18 +1224,23 @@
                 <button class="btn-hist-action btn-clear-hist" onclick="clearAllHistory()">🧹 ล้างประวัติทั้งหมด</button>
             </div>
         </div>
+        <div class="hist-tools">
+            <input type="text" id="histSearch" placeholder="🔍 ค้นหา ชื่องาน / ลูกค้า / รหัสกระดาษ / ขนาด" oninput="renderHistoryTable()">
+            <span class="hist-sort-hint">กดที่หัวตารางเพื่อเรียง (กดซ้ำ = กลับลำดับ)</span>
+            <span id="histSortLabel" class="hist-sort-label"></span>
+        </div>
         <table class="history-table">
             <thead>
                 <tr>
-                    <th>วันที่/เวลา</th>
-                    <th>ประเภท</th>
-                    <th>ชื่องาน / ลูกค้า</th>
-                    <th>รหัสกระดาษ</th>
-                    <th>ขนาดชิ้นงาน</th>
-                    <th>จำนวนสั่ง</th>
-                    <th>ยอดสุทธิ</th>
-                    <th>กำไร</th>
-                    <th>สถานะเอกสาร</th>
+                    <th class="hist-sortable" data-sort="time" onclick="setHistSort('time')">วันที่/เวลา<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="type" onclick="setHistSort('type')">ประเภท<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="name" onclick="setHistSort('name')">ชื่องาน / ลูกค้า<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="mat" onclick="setHistSort('mat')">รหัสกระดาษ<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="size" onclick="setHistSort('size')">ขนาดชิ้นงาน<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="qty" onclick="setHistSort('qty')">จำนวนสั่ง<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="total" onclick="setHistSort('total')">ยอดสุทธิ<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="profit" onclick="setHistSort('profit')">กำไร<span class="sort-ind"></span></th>
+                    <th class="hist-sortable" data-sort="status" onclick="setHistSort('status')">สถานะเอกสาร<span class="sort-ind"></span></th>
                     <th>จัดการ / โหลดเป็นต้นแบบ</th>
                 </tr>
             </thead>
@@ -4058,9 +4074,51 @@
         return str.slice(0, i).trim() + `<div class="hist-note">${str.slice(i + 1).replace(/[()]/g, '').trim()}</div>`;
     }
 
+    /* ===== v2.6.0: เรียงประวัติ + ค้นหา ===== */
+    let histSort = { key: 'time', dir: 'desc' };
+    try { const hs = JSON.parse(localStorage.getItem('vpack_sheet_hist_sort') || 'null'); if (hs && hs.key) histSort = hs; } catch (e) {}
+    const HIST_SORT_NAMES = { time: 'วันที่', type: 'ประเภท', name: 'ชื่องาน', mat: 'รหัสกระดาษ', size: 'ขนาด', qty: 'จำนวนสั่ง', total: 'ยอดสุทธิ', profit: 'กำไร', status: 'สถานะ' };
+    function setHistSort(key) {
+        if (histSort.key === key) histSort.dir = histSort.dir === 'asc' ? 'desc' : 'asc';
+        else histSort = { key: key, dir: (key === 'time' || key === 'qty' || key === 'total' || key === 'profit') ? 'desc' : 'asc' };
+        try { localStorage.setItem('vpack_sheet_hist_sort', JSON.stringify(histSort)); } catch (e) {}
+        renderHistoryTable();
+    }
+    function histTimeValue(t) {
+        const str = String(t == null ? '' : t).trim();
+        if (/^\d{4}-\d{2}-\d{2}T/.test(str)) { const d = new Date(str); return isNaN(d) ? 0 : d.getTime(); }
+        const m = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/);
+        if (m) { let y = +m[3]; if (y > 2400) y -= 543; return new Date(y, +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime(); }
+        const d = new Date(str); return isNaN(d) ? 0 : d.getTime();
+    }
+    function histNum(v) { const m = String(v == null ? '' : v).replace(/,/g, '').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : -Infinity; }
+    function histSizeValue(v) { const m = String(v || '').match(/([\d.]+)\s*[x×]\s*([\d.]+)/i); return m ? parseFloat(m[1]) * parseFloat(m[2]) : -Infinity; }
+    const HIST_STATUS_ORDER = { '': 0, pending: 1, requote: 2, passed: 3, rejected: 4, cancelled: 5 };
+    function histSortValue(item, key) {
+        switch (key) {
+            case 'time': return histTimeValue(item.time);
+            case 'type': return String(item.type || '');
+            case 'name': return String(item.name || '') + ' ' + String((item.params && item.params.customerName) || item.customerName || '');
+            case 'mat': return String(item.matInfo || '');
+            case 'size': return histSizeValue(item.size);
+            case 'qty': return histNum(item.qty);
+            case 'total': return histNum(item.totalPrice);
+            case 'profit': return histNum(item.profit);
+            case 'status': return HIST_STATUS_ORDER[item.status || ''] ?? 9;
+        }
+        return '';
+    }
+
     function renderHistoryTable() {
         let history = JSON.parse(localStorage.getItem('vpack_estimator_history_sheet') || '[]');
         const tbody = document.getElementById('historyTableBody');
+        document.querySelectorAll('.history-table th.hist-sortable').forEach(th => {
+            const on = th.dataset.sort === histSort.key;
+            th.classList.toggle('sorted', on);
+            const ind = th.querySelector('.sort-ind'); if (ind) ind.textContent = on ? (histSort.dir === 'asc' ? ' ▲' : ' ▼') : ' ↕';
+        });
+        const sortLbl = document.getElementById('histSortLabel');
+        if (sortLbl) sortLbl.textContent = 'เรียงตาม: ' + (HIST_SORT_NAMES[histSort.key] || '') + (histSort.key === 'time' ? (histSort.dir === 'desc' ? ' (ใหม่ → เก่า)' : ' (เก่า → ใหม่)') : (histSort.dir === 'asc' ? ' (น้อย → มาก / ก → ฮ)' : ' (มาก → น้อย / ฮ → ก)'));
         
         if (history.filter(h => h.tab !== 'roll').length === 0) {
             tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:#94a3b8;">ยังไม่มีประวัติงานแผ่นที่บันทึกไว้</td></tr>';
@@ -4077,8 +4135,25 @@
         ];
 
         let html = '';
-        history.forEach((item, index) => {
-            if (item.tab === 'roll') return; // v2.3.0: งานม้วนดูที่ไฟล์งานม้วน (Sheet เดียวกัน)
+        const q = ((document.getElementById('histSearch') || {}).value || '').trim().toLowerCase();
+        const rowsToShow = history.map((item, index) => ({ item, index })).filter(({ item }) => {
+            if (item.tab === 'roll') return false;
+            if (!q) return true;
+            const hay = [item.name, item.type, item.matInfo, item.size, item.qty, item.params && item.params.customerName, item.customerName, fmtHistTime(item.time)].join(' ').toLowerCase();
+            return hay.indexOf(q) !== -1;
+        });
+        const dirMul = histSort.dir === 'asc' ? 1 : -1;
+        rowsToShow.sort((A, B) => {
+            const a = histSortValue(A.item, histSort.key), b = histSortValue(B.item, histSort.key);
+            let c = (typeof a === 'string' || typeof b === 'string') ? String(a).localeCompare(String(b), 'th', { numeric: true }) : (a - b);
+            if (c === 0 && histSort.key !== 'time') c = (histTimeValue(B.item.time) - histTimeValue(A.item.time)) * dirMul; // เท่ากัน → ใหม่ก่อน
+            return c * dirMul;
+        });
+        if (rowsToShow.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:#94a3b8;">ไม่พบงานที่ค้นหา</td></tr>';
+            return;
+        }
+        rowsToShow.forEach(({ item, index }) => {
             const status = item.status || '';
             const rowClass = status ? `hist-status-${status}` : '';
             const selClass = status ? `st-${status}` : 'st-none';

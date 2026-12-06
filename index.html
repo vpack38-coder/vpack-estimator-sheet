@@ -1,6 +1,191 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script>
+/* ===== vpack-sales: เชื่อม Estimator กับฐานข้อมูล Supabase =====
+   หน้าเว็บยังเรียก "webhook" แบบเดิม แต่ตัวนี้ดักไว้แล้วอ่าน/เขียนที่ Supabase แทน Google Sheets
+   (ตาราง estimates = ประวัติประเมินราคา, estimator_materials = รหัสสติ๊กเกอร์) */
+(function () {
+  const SB_URL = 'https://aoufhqguqopzwomgmgef.supabase.co';
+  const SB_KEY = 'sb_publishable_VulSUQpn7BuY02VyxLJPTg_WybvTq0s';
+  const HOOK = 'sb://vpack-sales/estimator';
+  const SB = supabase.createClient(SB_URL, SB_KEY);
+  window.VPACK_SB = SB;
+  try { localStorage.setItem('vpack_sheet_webhook', HOOK); localStorage.removeItem('vpack_sheet_key'); } catch (e) {}
+
+  const LABEL_TO_KEY = { 'ยังไม่ระบุ': '', 'ราคาผ่านแล้ว': 'passed', 'ราคาไม่ผ่าน': 'rejected', 'เสนอราคาใหม่': 'requote', 'รอพิจารณา': 'pending', 'ยกเลิก': 'cancelled' };
+  const KEY_TO_LABEL = Object.fromEntries(Object.entries(LABEL_TO_KEY).map(([a, b]) => [b, a]));
+  const num = v => { if (v === null || v === undefined || v === '') return null; if (typeof v === 'number') return v; const m = String(v).match(/-?[\d,]+(\.\d+)?/); return m ? parseFloat(m[0].replace(/,/g, '')) : null; };
+  const json = (o, status) => Promise.resolve(new Response(JSON.stringify(o), { status: status || 200, headers: { 'Content-Type': 'application/json' } }));
+
+  /* ---------- เข้าสู่ระบบ ---------- */
+  let loginWait = null;
+  function domReady() { return new Promise(r => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r) : r()); }
+  async function ensureLogin() {
+    const { data: { session } } = await SB.auth.getSession();
+    if (session) {
+      const { data, error } = await SB.from('app_users').select('role').eq('user_id', session.user.id).maybeSingle();
+      if (error) throw error;
+      if (data) { setWho(session.user.email); return session; }
+      await SB.auth.signOut();
+      await askLogin('บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งานระบบ');
+    } else await askLogin();
+    return ensureLogin();
+  }
+  function setWho(email) { const el = document.getElementById('sbWho'); if (el) el.textContent = email; }
+  async function askLogin(msg) {
+    if (loginWait) return loginWait;
+    await domReady();
+    loginWait = new Promise(done => {
+      const ov = document.getElementById('sbLogin');
+      document.getElementById('sbErr').textContent = msg || '';
+      try { if (!document.getElementById('sbEmail').value) document.getElementById('sbEmail').value = localStorage.getItem('vpack_sb_email') || ''; } catch (e) {}
+      ov.style.display = 'flex';
+      setTimeout(() => document.getElementById(document.getElementById('sbEmail').value ? 'sbPass' : 'sbEmail').focus(), 50);
+      document.getElementById('sbForm').onsubmit = async ev => {
+        ev.preventDefault();
+        const email = document.getElementById('sbEmail').value.trim(), password = document.getElementById('sbPass').value;
+        const { error } = await SB.auth.signInWithPassword({ email, password });
+        if (error) { document.getElementById('sbErr').textContent = /invalid/i.test(error.message) ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' : error.message; return; }
+        try { localStorage.setItem('vpack_sb_email', email); } catch (e) {}
+        document.getElementById('sbPass').value = ''; ov.style.display = 'none'; loginWait = null; done();
+      };
+    });
+    return loginWait;
+  }
+  window.vpackLogout = async function () { await SB.auth.signOut(); location.reload(); };
+
+  /* ---------- อ่าน ---------- */
+  async function fetchAll(table, order) {
+    const out = [];
+    for (let f = 0; ; f += 1000) {
+      const { data, error } = await SB.from(table).select('*').order(order).range(f, f + 999);
+      if (error) throw error;
+      out.push(...data); if (data.length < 1000) break;
+    }
+    return out;
+  }
+  async function listHistory() {
+    const rows = await fetchAll('estimates', 'created_at');
+    return rows.reverse().map(r => {
+      const d = r.display || {};
+      return {
+        id: r.id, time: d.time || r.created_at, tab: r.tab, status: LABEL_TO_KEY[r.status] ?? (r.status || ''), statusLabel: r.status || 'ยังไม่ระบุ',
+        type: r.type || '', name: r.job_name || '', jobName: r.job_name || '', customerName: r.customer_name || '',
+        saleName: r.sale_name || '', saleContact: r.sale_contact || '', matInfo: r.mat_info || '', size: r.size || '',
+        qty: d.qty ?? (r.qty ?? ''), totalPrice: d.netTotal ?? (r.net_total ?? ''), netTotal: d.netTotal ?? (r.net_total ?? ''),
+        unitPrice: d.unitPrice ?? (r.unit_price ?? ''), profit: d.profit ?? (r.profit ?? ''),
+        totalCost: d.totalCost ?? (r.total_cost ?? ''), costPerUnit: d.costPerUnit ?? (r.cost_per_unit ?? ''), params: r.params || {}
+      };
+    });
+  }
+  async function listMaterials() {
+    const rows = await fetchAll('estimator_materials', 'sort_order');
+    const out = { roll: [], sheet: [] };
+    rows.forEach(r => (r.mode === 'sheet' ? out.sheet : out.roll).push({ code: r.code, name: r.name, price: Number(r.price) || 0, updated: r.price_updated || '' }));
+    return out;
+  }
+
+  /* ---------- เขียน ---------- */
+  function toRow(p) {
+    const label = p.statusLabel || KEY_TO_LABEL[p.status || ''] || 'ยังไม่ระบุ';
+    const params = p.params || {};
+    const tab = p.tab || (String(p.type || '').indexOf('แผ่น') > -1 ? 'sheet' : 'roll');
+    return {
+      id: String(p.id), tab, type: p.type || null, status: label,
+      customer_name: p.customerName || params.customerName || null, job_name: p.jobName || p.name || null,
+      sale_name: p.saleName || null, sale_contact: p.saleContact || null, mat_info: p.matInfo || null, size: p.size || null,
+      qty: num(p.qty), total_cost: num(p.totalCost), cost_per_unit: num(p.costPerUnit), net_total: num(p.netTotal),
+      unit_price: num(p.unitPrice), profit: num(p.profit), params,
+      display: { time: p.time ? String(p.time) : undefined, qty: p.qty == null ? '' : String(p.qty), totalCost: String(p.totalCost ?? ''), costPerUnit: String(p.costPerUnit ?? ''),
+        netTotal: String(p.netTotal ?? ''), unitPrice: String(p.unitPrice ?? ''), profit: String(p.profit ?? '') }
+    };
+  }
+  async function handlePost(p) {
+    if (p.action === 'save' || p.action === 'update') {
+      const row = toRow(p);
+      if (p.action === 'update') {
+        const { data: old } = await SB.from('estimates').select('status,created_at').eq('id', row.id).maybeSingle();
+        if (old && !p.statusLabel && !p.status) row.status = old.status;   // งานแผ่นส่ง "ยังไม่ระบุ" มาเสมอ — คงสถานะเดิมไว้
+        if (old && p.statusLabel === 'ยังไม่ระบุ' && !('status' in p)) row.status = old.status;
+      }
+      const { error } = await SB.from('estimates').upsert(row, { onConflict: 'id' }); if (error) throw error;
+    } else if (p.action === 'updateStatus') {
+      const { error } = await SB.from('estimates').update({ status: p.statusLabel || KEY_TO_LABEL[p.status || ''] || 'ยังไม่ระบุ' }).eq('id', String(p.id)); if (error) throw error;
+    } else if (p.action === 'delete') {
+      const { error } = await SB.from('estimates').delete().eq('id', String(p.id)); if (error) throw error;
+    } else if (p.action === 'saveMaterials') {
+      const mode = p.mode === 'sheet' ? 'sheet' : 'roll';
+      const { error: e1 } = await SB.from('estimator_materials').delete().eq('mode', mode); if (e1) throw e1;
+      const rows = (p.materials || []).map((m, i) => ({ mode, code: String(m.code || ''), name: String(m.name || ''), price: num(m.price) || 0,
+        price_updated: /^\d{4}-\d{2}-\d{2}/.test(String(m.updated || '')) ? String(m.updated).slice(0, 10) : null, sort_order: i + 1 }));
+      if (rows.length) { const { error } = await SB.from('estimator_materials').insert(rows); if (error) throw error; }
+    }
+    return { ok: true };
+  }
+
+  /* ---------- ดัก fetch ที่ส่งไป "webhook" ---------- */
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async function (url, opts) {
+    const u = typeof url === 'string' ? url : (url && url.url) || '';
+    if (u.indexOf(HOOK) !== 0) return realFetch(url, opts);
+    try {
+      await ensureLogin();
+      const method = ((opts && opts.method) || 'GET').toUpperCase();
+      if (method === 'GET') {
+        const action = (u.match(/[?&]action=([^&]+)/) || [])[1] || 'list';
+        if (action === 'materials') return json(await listMaterials());
+        return json(await listHistory());
+      }
+      const p = JSON.parse((opts && opts.body) || '{}');
+      const r = await handlePost(p);
+      setSyncNote('✓ บันทึกขึ้นฐานข้อมูลแล้ว', true);
+      return json(r);
+    } catch (e) {
+      console.error('vpack-sales:', e);
+      setSyncNote('⚠ บันทึกขึ้นฐานข้อมูลไม่สำเร็จ: ' + (e.message || e), false);
+      return json({ ok: false, error: String(e.message || e) }, 500);
+    }
+  };
+  function setSyncNote(t, ok) {
+    const el = document.getElementById('sbNote'); if (!el) return;
+    el.textContent = t; el.style.color = ok ? '#15803d' : '#dc2626';
+    clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = ''; }, ok ? 3000 : 12000);
+  }
+
+  /* ---------- หน้าตา: แถบบัญชี + ล็อกช่อง URL เดิม ---------- */
+  domReady().then(() => {
+    const bar = document.createElement('div');
+    bar.id = 'sbBar';
+    bar.innerHTML = '<span>🗄 ฐานข้อมูล vpack-sales · <b id="sbWho">-</b></span> <span id="sbNote"></span> <a href="#" onclick="vpackLogout();return false">ออกจากระบบ</a>';
+    document.body.appendChild(bar);
+    const lg = document.createElement('div');
+    lg.id = 'sbLogin';
+    lg.innerHTML = '<form id="sbForm"><div style="font-size:17px;font-weight:bold;color:#1e2b3c">V-Pack Estimator</div>' +
+      '<div style="font-size:12px;color:#64748b;margin-bottom:10px">เข้าสู่ระบบด้วยบัญชี vpack-sales</div>' +
+      '<input id="sbEmail" type="email" required placeholder="อีเมล" autocomplete="username">' +
+      '<input id="sbPass" type="password" required placeholder="รหัสผ่าน" autocomplete="current-password">' +
+      '<div id="sbErr"></div><button type="submit">เข้าสู่ระบบ</button></form>';
+    document.body.appendChild(lg);
+    const st = document.createElement('style');
+    st.textContent = '#sbBar{position:fixed;left:8px;bottom:6px;z-index:9000;background:#1e2b3cee;color:#e7edf3;font:12px Tahoma,sans-serif;padding:4px 10px;border-radius:6px;display:flex;gap:10px;align-items:center}' +
+      '#sbBar a{color:#ffc078} #sbNote{font-weight:bold}' +
+      '#sbLogin{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e2b3c,#e8590c)}' +
+      '#sbForm{background:#fff;border-radius:12px;padding:24px 26px;width:320px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-family:Tahoma,sans-serif}' +
+      '#sbForm input{width:100%;box-sizing:border-box;margin:3px 0;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font:14px Tahoma,sans-serif}' +
+      '#sbErr{color:#dc2626;font-size:12px;min-height:18px;margin:3px 0}' +
+      '#sbForm button{width:100%;padding:9px;border:0;border-radius:6px;background:#e8590c;color:#fff;font:bold 14px Tahoma,sans-serif;cursor:pointer}';
+    document.head.appendChild(st);
+    const urlBox = document.getElementById('g_sheetWebhookUrl');
+    if (urlBox) { urlBox.value = HOOK; urlBox.readOnly = true; urlBox.title = 'เชื่อมฐานข้อมูล vpack-sales ให้อัตโนมัติแล้ว ไม่ต้องตั้งค่า'; }
+    const keyBox = document.getElementById('g_sheetKey'); if (keyBox) { keyBox.value = ''; keyBox.disabled = true; }
+    ensureLogin().catch(e => console.error(e));
+  });
+})();
+
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ระบบประเมินราคาและออกใบเสนอราคา (V-Pack Estimator - งานแผ่น Sheet)</title>
@@ -497,7 +682,7 @@
 
 <div class="container">
     <div class="version-badge-row">
-        <div class="system-version-badge" title="v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: favicon ม่วง | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.5.0 — ระบบงานแผ่น Digital</div>
+        <div class="system-version-badge" title="v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.5.0 — ระบบงานแผ่น Digital</div>
     </div>
     <div class="main-tabs">
         <button type="button" class="tab-btn active" id="viewBtnCalc" onclick="showView('calc')">📄 ประเมินราคางานแผ่น Digital (Ricoh Pro C7200x)</button>

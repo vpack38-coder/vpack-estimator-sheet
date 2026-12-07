@@ -709,7 +709,7 @@
 
 <div class="container">
     <div class="version-badge-row">
-        <div class="system-version-badge" title="v2.7.0: ปุ่มเลือกการพิมพ์ติดสีค้างตามที่เลือก + แสดงค่าคลิกต่อแผ่น/รวม (หน้าเดียว/2 หน้า) | เครื่องแปลงหน่วย นิ้ว/ซม. → มม. | v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.7.0 — ระบบงานแผ่น Digital</div>
+        <div class="system-version-badge" title="v2.7.1: เปลี่ยนข้อความ Google Sheets → ฐานข้อมูล (Supabase) + ซ่อนช่องตั้งค่า Webhook ที่ไม่ใช้แล้ว | v2.7.0: ปุ่มเลือกการพิมพ์ติดสีค้างตามที่เลือก + แสดงค่าคลิกต่อแผ่น/รวม (หน้าเดียว/2 หน้า) | เครื่องแปลงหน่วย นิ้ว/ซม. → มม. | v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.7.1 — ระบบงานแผ่น Digital</div>
     </div>
     <div class="main-tabs">
         <button type="button" class="tab-btn active" id="viewBtnCalc" onclick="showView('calc')">📄 ประเมินราคางานแผ่น Digital (Ricoh Pro C7200x)</button>
@@ -725,8 +725,9 @@
         <span style="font-size:0.72rem; color:#64748b;">* จะแสดงในหัวใบเสนอราคาใต้เลขที่เอกสาร/วันที่</span>
     </div>
 
-    <details class="sheet-settings">
-        <summary>⚙️ ตั้งค่าเชื่อมต่อ Google Sheets (ตั้งครั้งเดียว)</summary>
+    <!-- v2.7.1: ระบบเชื่อม Supabase อัตโนมัติแล้ว ไม่ต้องตั้ง Webhook — ซ่อนไว้ (อย่าลบ โค้ดยังอ่านช่องนี้) -->
+    <details class="sheet-settings" style="display:none;">
+        <summary>⚙️ ตั้งค่าเชื่อมต่อ (ระบบเดิม)</summary>
     <div class="sale-info-bar" style="background:#eff6ff; border-color:#93c5fd;">
         <label>📊 Google Sheets Webhook URL:</label>
         <input type="text" id="g_sheetWebhookUrl" placeholder="วาง URL จาก Apps Script Deploy ที่นี่" style="width:340px;" oninput="saveSaleInfo()">
@@ -1254,7 +1255,7 @@
         <div class="history-header">
             <h2>📋 ประวัติการคำนวณ & ต้นทุนย้อนหลัง (Saved History & Templates)</h2>
             <div class="history-actions">
-                <button class="btn-hist-action btn-sync-hist" id="btnSyncSheet" onclick="syncHistoryFromSheet()">🔄 ซิงค์ประวัติจาก Google Sheets</button>
+                <button class="btn-hist-action btn-sync-hist" id="btnSyncSheet" onclick="syncHistoryFromSheet()">🔄 ดึงประวัติล่าสุดจากฐานข้อมูล</button>
                 <button class="btn-hist-action btn-export-csv" onclick="exportHistoryCSV()">📥 ส่งออกไฟล์ Excel (CSV)</button>
                 <button class="btn-hist-action btn-clear-hist" onclick="clearAllHistory()">🧹 ล้างประวัติทั้งหมด</button>
             </div>
@@ -1284,7 +1285,8 @@
             </tbody>
         </table>
 
-        <details style="margin-top:14px; font-size:0.82rem; color:#475569;">
+        <div style="margin-top:10px; font-size:0.78rem; color:#475569;">💾 ประวัติทั้งหมดเก็บในฐานข้อมูลกลาง (Supabase · vpack-sales) — ทุกเครื่องที่ล็อกอินเห็นเหมือนกัน กด "🔄 ดึงประวัติล่าสุด" เพื่ออัปเดตงานที่คนอื่นเพิ่งบันทึก</div>
+        <details style="display:none; margin-top:14px; font-size:0.82rem; color:#475569;">
             <summary style="cursor:pointer; font-weight:bold; color:#0284c7;">⚙️ วิธีตั้งค่าเชื่อมต่อ Google Sheets (ให้ทีมเห็นประวัติร่วมกัน + ซิงค์ข้อมูลกลับได้)</summary>
             <ol style="margin:10px 0 0 18px; line-height:1.8;">
                 <li>เปิด Google Sheets ไฟล์ที่ใช้เก็บประวัติอยู่แล้ว (หรือสร้างใหม่ก็ได้ถ้ายังไม่เคยตั้งค่า)</li>
@@ -1578,11 +1580,11 @@
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
             <div style="font-weight:bold; font-size:0.85rem;">รายการกระดาษในระบบ:</div>
             <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-hist-action btn-sync-hist" id="btnPushMats" style="padding:4px 10px; font-size:0.75rem;" onclick="pushAllMaterialsNow()">📤 ส่งรายการนี้ขึ้น Sheets</button>
-                <button type="button" class="btn-hist-action btn-sync-hist" id="btnSyncMats" style="padding:4px 10px; font-size:0.75rem;" onclick="syncMaterialsFromSheet()">🔄 ซิงค์จาก Google Sheets</button>
+                <button type="button" class="btn-hist-action btn-sync-hist" id="btnPushMats" style="padding:4px 10px; font-size:0.75rem;" onclick="pushAllMaterialsNow()">📤 บันทึกรายการนี้ลงฐานข้อมูล</button>
+                <button type="button" class="btn-hist-action btn-sync-hist" id="btnSyncMats" style="padding:4px 10px; font-size:0.75rem;" onclick="syncMaterialsFromSheet()">🔄 ดึงจากฐานข้อมูล</button>
             </div>
         </div>
-        <div class="hint-text" style="margin:-2px 0 8px 2px;">ต้องตั้งค่า Google Sheets Webhook URL ด้านบนสุดของหน้า (ช่องเดียวกับที่ใช้ซิงค์ประวัติ) ก่อน แล้วต้อง Deploy Apps Script เวอร์ชันที่รองรับรหัสวัสดุ (v5 ขึ้นไป) ด้วย — ทุกครั้งที่เพิ่ม/ลบรหัสในนี้ ระบบจะส่งรายการล่าสุดขึ้น Sheet ให้อัตโนมัติ แต่ถ้ามีรายการเดิมอยู่ก่อนแล้ว (ที่ยังไม่เคยส่งขึ้น Sheet เลย) ให้กด "📤 ส่งรายการนี้ขึ้น Sheets" เพื่ออัปโหลดครั้งแรกก่อน</div>
+        <div class="hint-text" style="margin:-2px 0 8px 2px;">รหัสสติ๊กเกอร์เก็บในฐานข้อมูลกลาง (Supabase) — เพิ่ม/ลบรหัสแล้วระบบบันทึกให้อัตโนมัติ ทุกเครื่องเห็นเหมือนกัน กด "🔄 ดึงจากฐานข้อมูล" ถ้าคนอื่นเพิ่งแก้รหัส</div>
         <div id="matListContainer" style="max-height: 180px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px;"></div>
     </div>
 </div>
@@ -1822,20 +1824,20 @@
     function pushAllMaterialsNow() {
         const url = (document.getElementById('g_sheetWebhookUrl').value || '').trim() || localStorage.getItem('vpack_sheet_webhook');
         if (!url) {
-            alert('กรุณาวาง Google Sheets Webhook URL ในช่องด้านบนสุดของหน้านี้ก่อนครับ แล้วกด "ทดสอบเชื่อมต่อ" ให้ผ่าน จากนั้นค่อยกดส่งอีกครั้ง');
+            alert('ยังไม่ได้เชื่อมต่อฐานข้อมูล — กรุณารีเฟรชหน้าแล้วล็อกอินใหม่');
             return;
         }
         saveSaleInfo();
         const mats = getMaterials(targetMatMode);
         pushMaterialsToSheet(targetMatMode, mats);
-        alert(`ส่งรายการรหัสวัสดุ (${mats.length} รายการ) ขึ้น Google Sheets แล้วครับ\n\n⚠️ เนื่องจากเป็นการส่งแบบ no-cors ระบบจะไม่ทราบผลลัพธ์ที่แท้จริง กรุณาเปิด Google Sheets เพื่อตรวจสอบแท็บ "รหัสวัสดุ" ว่ามีข้อมูลขึ้นหรือไม่ (อาจใช้เวลา 2-3 วินาที) — ถ้ายังไม่ขึ้น ให้เช็คว่า Apps Script ที่ deploy ไว้เป็นเวอร์ชันที่รองรับ action=saveMaterials แล้ว`);
+        alert(`บันทึกรายการรหัสวัสดุ (${mats.length} รายการ) ลงฐานข้อมูลแล้วค่ะ\n\nกด "🔄 ดึงจากฐานข้อมูล" เพื่อตรวจสอบได้`);
     }
 
     // ดึงรหัสวัสดุทั้งหมด (ทั้งงานแผ่นและงานม้วน) กลับจาก Google Sheets มาทับของในเครื่อง
     async function syncMaterialsFromSheet() {
         const url = (document.getElementById('g_sheetWebhookUrl').value || '').trim() || localStorage.getItem('vpack_sheet_webhook');
         if (!url) {
-            alert('กรุณาวาง Google Sheets Webhook URL ในช่องด้านบนสุดของหน้านี้ก่อนครับ แล้วกด "ทดสอบเชื่อมต่อ" ให้ผ่าน จากนั้นค่อยกดซิงค์อีกครั้ง');
+            alert('ยังไม่ได้เชื่อมต่อฐานข้อมูล — กรุณารีเฟรชหน้าแล้วล็อกอินใหม่');
             return;
         }
         saveSaleInfo();
@@ -1850,13 +1852,13 @@
             if (!res.ok) throw new Error('เซิร์ฟเวอร์ตอบกลับผิดพลาด (HTTP ' + res.status + ')');
             const data = await res.json();
 
-            if (data && data.ok === false) throw new Error(data.error || 'เกิดข้อผิดพลาดฝั่ง Google Sheets');
+            if (data && data.ok === false) throw new Error(data.error || 'เกิดข้อผิดพลาดฝั่งฐานข้อมูล');
 
             const sheetMats = Array.isArray(data.sheet) ? data.sheet.map(m => ({ code: m.code || '', name: m.name || '', price: Number(m.price) || 0 })) : null;
             const rollMats = Array.isArray(data.roll) ? data.roll.map(m => ({ code: m.code || '', name: m.name || '', price: Number(m.price) || 0 })) : null;
 
             if ((!sheetMats || sheetMats.length === 0) && (!rollMats || rollMats.length === 0)) {
-                alert('ยังไม่พบรายการรหัสวัสดุใน Google Sheets เลยครับ (แท็บ "รหัสวัสดุ" อาจว่างอยู่ หรือ Apps Script ที่ deploy ไว้ยังเป็นเวอร์ชันเก่าที่ไม่รองรับ action=materials)\n\nลองเพิ่มรหัสสติ๊กเกอร์สักรายการในหน้านี้แล้วกด "+ เพิ่มรหัสสติ๊กเกอร์นี้" ก่อน ระบบจะส่งขึ้น Sheet ให้อัตโนมัติ');
+                alert('ยังไม่พบรายการรหัสวัสดุในฐานข้อมูลเลยค่ะ\n\nลองเพิ่มรหัสสติ๊กเกอร์สักรายการแล้วกด "+ เพิ่มรหัสสติ๊กเกอร์นี้" ระบบจะบันทึกลงฐานข้อมูลให้อัตโนมัติ');
                 return;
             }
 
@@ -1867,10 +1869,10 @@
             renderModalMaterialList();
             applySheetMaterialPreset();
 
-            alert(`ซิงค์รหัสวัสดุจาก Google Sheets สำเร็จแล้วครับ!\n\nงานแผ่น: ${sheetMats ? sheetMats.length : 0} รายการ\nงานม้วน: ${rollMats ? rollMats.length : 0} รายการ`);
+            alert(`ดึงรหัสวัสดุจากฐานข้อมูลสำเร็จแล้วค่ะ!\n\nงานแผ่น: ${sheetMats ? sheetMats.length : 0} รายการ\nงานม้วน: ${rollMats ? rollMats.length : 0} รายการ`);
         } catch (err) {
             console.error(err);
-            alert('ซิงค์รหัสวัสดุไม่สำเร็จ: ' + err.message + '\n\nกรุณาตรวจสอบว่า:\n1. ได้อัปเดต Apps Script เป็นเวอร์ชันที่รองรับ action=materials (v5 ขึ้นไป) แล้ว Deploy เป็นเวอร์ชันใหม่แล้ว\n2. Web app URL ยังถูกต้อง และตั้งค่า "Who has access" เป็น Anyone\n3. อินเทอร์เน็ตเชื่อมต่ออยู่');
+            alert('ดึงรหัสวัสดุไม่สำเร็จ: ' + err.message + '\n\nกรุณาตรวจสอบว่า:\n1. อินเทอร์เน็ตเชื่อมต่ออยู่\n2. ยังล็อกอินอยู่ (ถ้าไม่แน่ใจ ให้รีเฟรชหน้าแล้วล็อกอินใหม่)');
         } finally {
             if (btn) { btn.disabled = false; btn.innerHTML = originalLabel; }
         }
@@ -4087,7 +4089,7 @@
         });
 
         const msg = isOverwrite ? 'บันทึกทับงานเดิมสำเร็จแล้วครับ!' : 'บันทึกเป็นงานใหม่สำเร็จแล้วครับ!';
-        alert(msg + (localStorage.getItem('vpack_sheet_webhook') ? '\n(กำลังส่งรายละเอียดเต็มไปที่ Google Sheets ด้วย)' : ''));
+        alert(msg + (localStorage.getItem('vpack_sheet_webhook') ? '\n(บันทึกลงฐานข้อมูลแล้ว)' : ''));
     }
 
     // v2.3.0: เวลาที่ Google Sheets ส่งกลับมาเป็นรูปแบบ ISO (เช่น 2569-10-27T05:49:00.000Z) แปลงเป็น วว/ดด/ปปปป ชม:นาที
@@ -4369,7 +4371,7 @@
         let history = JSON.parse(localStorage.getItem('vpack_estimator_history_sheet') || '[]');
         const delItem = history[index];
         if (!delItem) return;
-        if (!confirm('ลบงาน "' + (delItem.name || '') + '" ใช่หรือไม่?' + (localStorage.getItem('vpack_sheet_webhook') ? '\n(จะลบใน Google Sheets ด้วย — ต้องใช้ Apps Script v6 ขึ้นไป)' : ''))) return;
+        if (!confirm('ลบงาน "' + (delItem.name || '') + '" ใช่หรือไม่?' + (localStorage.getItem('vpack_sheet_webhook') ? '\n(จะลบในฐานข้อมูลด้วย — ทุกเครื่องจะไม่เห็นงานนี้อีก)' : ''))) return;
         if (delItem.id) pushToSheet({ action: 'delete', id: delItem.id });
         if (history[index] && history[index].id === currentLoadedJobId) {
             currentLoadedJobId = null;
@@ -4381,7 +4383,7 @@
     }
 
     function clearAllHistory() {
-        if (confirm('ล้างประวัติทั้งหมด "เฉพาะในเครื่องนี้" ใช่หรือไม่?\n\nข้อมูลใน Google Sheets ยังอยู่ครบ และจะกลับมาอีกเมื่อซิงค์/เปิดหน้าใหม่\n(ถ้าต้องการลบถาวร ให้กด ลบ ทีละงาน)')) {
+        if (confirm('ล้างประวัติทั้งหมด "เฉพาะในเครื่องนี้" ใช่หรือไม่?\n\nข้อมูลในฐานข้อมูลยังอยู่ครบ และจะกลับมาอีกเมื่อกดดึงประวัติ/เปิดหน้าใหม่\n(ถ้าต้องการลบถาวร ให้กด ลบ ทีละงาน)')) {
             localStorage.removeItem('vpack_estimator_history_sheet');
             currentLoadedJobId = null;
             currentLoadedJobName = '';
@@ -4447,7 +4449,7 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
         }).catch(() => {
-            console.warn('ส่งข้อมูลไป Google Sheets ไม่สำเร็จ (เครือข่ายมีปัญหา หรือ URL ไม่ถูกต้อง) — ข้อมูลยังปลอดภัยอยู่ใน localStorage');
+            console.warn('ส่งข้อมูลไปฐานข้อมูลไม่สำเร็จ (เครือข่ายมีปัญหา หรือ URL ไม่ถูกต้อง) — ข้อมูลยังปลอดภัยอยู่ใน localStorage');
         });
     }
 
@@ -4455,7 +4457,7 @@
         if (silent && !localStorage.getItem('vpack_sheet_webhook')) return;
         const url = (document.getElementById('g_sheetWebhookUrl').value || '').trim() || localStorage.getItem('vpack_sheet_webhook');
         if (!url) {
-            alert('กรุณาวาง Google Sheets Webhook URL ในช่องด้านบนสุดของหน้านี้ก่อนครับ แล้วกด "ทดสอบเชื่อมต่อ" ให้ผ่าน จากนั้นค่อยกดซิงค์อีกครั้ง');
+            alert('ยังไม่ได้เชื่อมต่อฐานข้อมูล — กรุณารีเฟรชหน้าแล้วล็อกอินใหม่');
             return;
         }
         if (silent && !localStorage.getItem('vpack_sheet_webhook')) return;
@@ -4478,7 +4480,7 @@
             if (Array.isArray(data)) {
                 records = data;
             } else if (data && data.ok === false) {
-                throw new Error(data.error || 'เกิดข้อผิดพลาดฝั่ง Google Sheets');
+                throw new Error(data.error || 'เกิดข้อผิดพลาดฝั่งฐานข้อมูล');
             } else if (data && Array.isArray(data.records)) {
                 records = data.records;
             } else {
@@ -4540,10 +4542,10 @@
             localStorage.setItem('vpack_estimator_history_sheet', JSON.stringify(history));
             renderHistoryTable();
 
-            if (!silent) alert(`ซิงค์ประวัติจาก Google Sheets สำเร็จแล้วครับ!\n\nเพิ่มรายการใหม่: ${added} รายการ\nอัปเดตรายการเดิม: ${updated} รายการ` + (skipped ? `\nข้าม (แถวทดสอบ/ไม่สมบูรณ์): ${skipped} รายการ` : ''));
+            if (!silent) alert(`ดึงประวัติจากฐานข้อมูลสำเร็จแล้วค่ะ!\n\nเพิ่มรายการใหม่: ${added} รายการ\nอัปเดตรายการเดิม: ${updated} รายการ` + (skipped ? `\nข้าม (แถวทดสอบ/ไม่สมบูรณ์): ${skipped} รายการ` : ''));
         } catch (err) {
             console.error(err);
-            if (!silent) alert('ซิงค์ข้อมูลไม่สำเร็จ: ' + err.message + '\n\nกรุณาตรวจสอบว่า:\n1. ได้อัปเดต Apps Script เป็นโค้ดเวอร์ชันล่าสุด (ที่รองรับการดึงข้อมูลกลับ) แล้ว Deploy เป็นเวอร์ชันใหม่แล้ว\n2. Web app URL ยังถูกต้อง และตั้งค่า "Who has access" เป็น Anyone\n3. อินเทอร์เน็ตเชื่อมต่ออยู่');
+            if (!silent) alert('ดึงประวัติไม่สำเร็จ: ' + err.message + '\n\nกรุณาตรวจสอบว่า:\n1. อินเทอร์เน็ตเชื่อมต่ออยู่\n2. ยังล็อกอินอยู่ (ถ้าไม่แน่ใจ ให้รีเฟรชหน้าแล้วล็อกอินใหม่)');
         } finally {
             if (btn) { btn.disabled = false; btn.innerHTML = originalLabel; }
         }

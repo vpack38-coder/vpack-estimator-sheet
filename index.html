@@ -676,6 +676,22 @@
         .history-table th .sort-ind { font-size:0.7em; color:#94a3b8; }
         .history-table th.sorted .sort-ind { color:#1d4ed8; }
     </style>
+
+    <style>
+        .click-preset.active { background:#7c3aed !important; color:#fff !important; border-color:#6d28d9 !important; box-shadow:0 0 0 2px #ddd6fe; }
+        .click-preset.active::before { content:'✔ '; }
+        .duplex-opt { padding:3px 8px; border:1px solid #e2e8f0; border-radius:6px; background:#fff; }
+        .duplex-opt.active { background:#ede9fe; border-color:#7c3aed; color:#5b21b6; }
+        .click-info { font-size:0.76rem; margin:-2px 0 8px; padding:5px 8px; border-radius:6px; background:#f5f3ff; border:1px solid #ddd6fe; color:#5b21b6; line-height:1.5; }
+        .click-info b { color:#4c1d95; }
+        .unit-conv { margin:-2px 0 8px; border:1px dashed #93c5fd; border-radius:6px; padding:4px 8px; background:#f8fbff; font-size:0.78rem; }
+        .unit-conv summary { cursor:pointer; font-weight:bold; color:#0369a1; }
+        .unit-conv .uc-row { display:flex; align-items:center; gap:6px; margin-top:6px; }
+        .unit-conv .uc-row input { width:90px; height:26px; text-align:right; }
+        .unit-conv .uc-row select { width:auto; height:26px; }
+        .uc-result { margin-top:6px; padding:4px 8px; background:#e0f2fe; border-radius:5px; color:#075985; }
+        .uc-result b { font-size:0.95rem; color:#0c4a6e; }
+    </style>
     <style>#jobTicketPrintArea, #jobTicketPrintArea * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style>
 </head>
 <body>
@@ -693,7 +709,7 @@
 
 <div class="container">
     <div class="version-badge-row">
-        <div class="system-version-badge" title="v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.6.0 — ระบบงานแผ่น Digital</div>
+        <div class="system-version-badge" title="v2.7.0: ปุ่มเลือกการพิมพ์ติดสีค้างตามที่เลือก + แสดงค่าคลิกต่อแผ่น/รวม (หน้าเดียว/2 หน้า) | เครื่องแปลงหน่วย นิ้ว/ซม. → มม. | v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.7.0 — ระบบงานแผ่น Digital</div>
     </div>
     <div class="main-tabs">
         <button type="button" class="tab-btn active" id="viewBtnCalc" onclick="showView('calc')">📄 ประเมินราคางานแผ่น Digital (Ricoh Pro C7200x)</button>
@@ -800,6 +816,24 @@
                 <input type="number" id="s_h" value="0" oninput="calcSheet()">
             </div>
         </div>
+        <details class="unit-conv" id="unitConvBox">
+            <summary>📏 เครื่องแปลงหน่วย นิ้ว / ซม. → มม.</summary>
+            <div class="uc-row">
+                <input type="text" id="uc_w" placeholder="กว้าง เช่น 4" oninput="ucCalc()">
+                <span>×</span>
+                <input type="text" id="uc_h" placeholder="สูง เช่น 6" oninput="ucCalc()">
+                <select id="uc_unit" onchange="ucCalc()">
+                    <option value="25.4">นิ้ว (inch)</option>
+                    <option value="10">เซนติเมตร (ซม.)</option>
+                    <option value="1">มิลลิเมตร (มม.)</option>
+                </select>
+            </div>
+            <div class="uc-result" id="uc_result">ใส่ตัวเลขได้ทั้งทศนิยม (4.5) และเศษส่วน (4 1/2, 3/4)</div>
+            <div class="uc-row" style="justify-content:space-between;">
+                <span class="hint-text">1 นิ้ว = 25.4 มม. · 1 ซม. = 10 มม.</span>
+                <button type="button" class="preset-btn" style="background:#0284c7; color:#fff; border-color:#0284c7;" onclick="ucApply()">⬆️ ใส่ในขนาดชิ้นงาน</button>
+            </div>
+        </details>
         <div class="form-group" id="s_radius_group">
             <label id="s_radius_label">รัศมีมุมมน R (มม.)</label>
             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
@@ -887,9 +921,9 @@
         <div class="form-group" style="align-items:flex-start; flex-direction:column; margin-bottom:10px;">
             <div style="font-size:0.78rem; color:#0369a1; font-weight:bold; margin-bottom:4px;">⚡ ทางลัดดึงอัตราสัญญาปัจจุบัน:</div>
             <div style="display:flex; gap:4px; width:100%; flex-wrap:wrap;">
-                <button type="button" class="preset-btn" style="flex:1;" onclick="setClickPreset(2.53, 0.00, 0)">🎨 พิมพ์ 4 สี (2.53 บ.)</button>
-                <button type="button" class="preset-btn" style="flex:1;" onclick="setClickPreset(2.53, 1.65, 1)">⚪ พิมพ์ + สีขาว (2.53+1.65 บ.)</button>
-                <button type="button" class="preset-btn" style="flex:1; background:#f1f5f9; color:#475569; border-color:#cbd5e1;" onclick="setClickPreset(0.44, 0.00, 0)">⚫ ขาวดำ (0.44 บ.)</button>
+                <button type="button" class="preset-btn click-preset" data-c="2.53" data-w="0" data-p="0" style="flex:1;" onclick="setClickPreset(2.53, 0.00, 0)">🎨 พิมพ์ 4 สี (2.53 บ.)</button>
+                <button type="button" class="preset-btn click-preset" data-c="2.53" data-w="1.65" data-p="1" style="flex:1;" onclick="setClickPreset(2.53, 1.65, 1)">⚪ พิมพ์ + สีขาว (2.53+1.65 บ.)</button>
+                <button type="button" class="preset-btn click-preset" data-c="0.44" data-w="0" data-p="0" style="flex:1; background:#f1f5f9; color:#475569; border-color:#cbd5e1;" onclick="setClickPreset(0.44, 0.00, 0)">⚫ ขาวดำ (0.44 บ.)</button>
             </div>
         </div>
         <div class="form-group">
@@ -907,9 +941,10 @@
 
         <div class="mode-selector" style="margin-bottom:6px; margin-top:6px;">
             <span style="font-size:0.8rem; font-weight:bold; color:#334155;">รูปแบบการพิมพ์ CMYK:</span>
-            <label class="mode-option"><input type="radio" name="s_duplexMode" value="single" checked onchange="calcSheet()"> พิมพ์หน้าเดียว</label>
-            <label class="mode-option"><input type="radio" name="s_duplexMode" value="duplex" onchange="calcSheet()"> พิมพ์ 2 หน้า (หน้า-หลัง)</label>
+            <label class="mode-option duplex-opt"><input type="radio" name="s_duplexMode" value="single" checked onchange="calcSheet()"> พิมพ์หน้าเดียว</label>
+            <label class="mode-option duplex-opt"><input type="radio" name="s_duplexMode" value="duplex" onchange="calcSheet()"> พิมพ์ 2 หน้า (หน้า-หลัง)</label>
         </div>
+        <div id="s_clickInfo" class="click-info"></div>
         <div class="hint-text" style="margin:-4px 0 8px 2px;">เลือก "พิมพ์ 2 หน้า" เมื่อต้องการพิมพ์ 4 สีทั้งด้านหน้าและด้านหลังของแผ่นเดียวกัน — ระบบจะคิดค่าคลิกมิเตอร์ CMYK เป็น 2 เท่าต่อแผ่นให้อัตโนมัติ (ค่าคลิกสีขาวยังคำนวณตามจำนวนรอบ Pass ที่กรอกไว้ตามปกติ ไม่ถูกคูณ 2)</div>
 
         <div class="section-title bg-pink">[3] งานหลังพิมพ์ (Finishing - ปรับราคาเองได้)</div>
@@ -4593,6 +4628,73 @@ const POLICY_MIN_MARGIN_PCT = 30; // นโยบาย Margin ขั้นต�
   window.loadJobTemplate = loadJobTemplate = function () { const r = _load.apply(this, arguments); showView('calc'); goStep(1); return r; };
   updateHistCount();
   calcSheet();
+})();
+</script>
+<script>
+/* ===== v2.7.0: ไฮไลต์ปุ่มเลือกการพิมพ์ + แสดงค่าคลิก + เครื่องแปลงหน่วย ===== */
+(function () {
+    const g = id => document.getElementById(id);
+    const n = id => parseFloat((g(id) || {}).value) || 0;
+    const fmt = (v, d) => v.toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
+    function syncPrintUI() {
+        const c = n('s_click4c'), w = n('s_click5th'), p = n('s_passWhite');
+        document.querySelectorAll('.click-preset').forEach(b => {
+            const on = Math.abs(c - parseFloat(b.dataset.c)) < 0.001 && Math.abs(w * (p > 0 ? 1 : 0) - parseFloat(b.dataset.w)) < 0.001 && ((p > 0 ? 1 : 0) === (parseFloat(b.dataset.p) > 0 ? 1 : 0));
+            b.classList.toggle('active', on);
+        });
+        const dEl = document.querySelector('input[name="s_duplexMode"]:checked');
+        const duplex = dEl && dEl.value === 'duplex';
+        document.querySelectorAll('.duplex-opt').forEach(l => { const r = l.querySelector('input'); l.classList.toggle('active', !!(r && r.checked)); });
+        const info = g('s_clickInfo'); if (!info) return;
+        const sides = duplex ? 2 : 1;
+        const whitePart = w * p;
+        const perSheet = c * sides + whitePart;
+        let line1 = `ค่าคลิก CMYK ${fmt(c, 2)} บ. × ${sides} หน้า${duplex ? ' (หน้า-หลัง)' : ''} = <b>${fmt(c * sides, 2)} บ.</b>`;
+        if (whitePart > 0) line1 += ` + สีขาว ${fmt(w, 2)} × ${p} รอบ = ${fmt(whitePart, 2)} บ.`;
+        let line2 = `ค่าคลิกต่อแผ่น = <b>${fmt(perSheet, 2)} บาท/แผ่น</b>`;
+        const totalTxt = (g('s_resClickCost') || {}).innerText || '';
+        const total = parseFloat(totalTxt.replace(/,/g, '')) || 0;
+        if (perSheet > 0 && total > 0) line2 += ` · ${fmt(Math.round(total / perSheet), 0)} แผ่น รวม <b>${fmt(total, 2)} บาท</b>`;
+        info.innerHTML = line1 + '<br>' + line2;
+    }
+    if (typeof calcSheet === 'function') {
+        const _c = calcSheet;
+        window.calcSheet = calcSheet = function () { const r = _c.apply(this, arguments); try { syncPrintUI(); } catch (e) {} return r; };
+    }
+
+    function parseLen(str) {
+        str = String(str || '').trim().replace(/,/g, '.');
+        if (!str) return NaN;
+        let m = str.match(/^(\d+(?:\.\d+)?)\s+(\d+)\s*\/\s*(\d+)$/);      // 4 1/2
+        if (m) return parseFloat(m[1]) + (+m[2]) / (+m[3]);
+        m = str.match(/^(\d+)\s*\/\s*(\d+)$/);                               // 3/4
+        if (m) return (+m[1]) / (+m[2]);
+        return /^\d*\.?\d+$/.test(str) ? parseFloat(str) : NaN;
+    }
+    const r2 = v => Math.round(v * 100) / 100;
+    window.ucCalc = function () {
+        const f = parseFloat(g('uc_unit').value);
+        const a = parseLen(g('uc_w').value), b = parseLen(g('uc_h').value);
+        const unitTxt = g('uc_unit').selectedOptions[0].text.split(' ')[0];
+        const out = g('uc_result');
+        if (isNaN(a) && isNaN(b)) { out.innerHTML = 'ใส่ตัวเลขได้ทั้งทศนิยม (4.5) และเศษส่วน (4 1/2, 3/4)'; return null; }
+        const A = isNaN(a) ? null : r2(a * f), B = isNaN(b) ? null : r2(b * f);
+        out.innerHTML = `${isNaN(a) ? '-' : g('uc_w').value} × ${isNaN(b) ? '-' : g('uc_h').value} ${unitTxt} = <b>${A ?? '-'} × ${B ?? '-'} มม.</b>`;
+        return { A, B };
+    };
+    window.ucApply = function () {
+        const r = ucCalc(); if (!r) return;
+        const circle = g('s_shape') && g('s_shape').value === 'circle';
+        if (circle && g('s_diameter') && r.A !== null) {
+            g('s_diameter').value = r.A;
+            if (typeof syncCircleSize === 'function') syncCircleSize('sheet'); else calcSheet();
+            return;
+        }
+        if (r.A !== null) g('s_w').value = r.A;
+        if (r.B !== null) g('s_h').value = r.B;
+        calcSheet();
+    };
+    try { syncPrintUI(); } catch (e) {}
 })();
 </script>
 </body>

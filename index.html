@@ -692,6 +692,17 @@
         .uc-result { margin-top:6px; padding:4px 8px; background:#e0f2fe; border-radius:5px; color:#075985; }
         .uc-result b { font-size:0.95rem; color:#0c4a6e; }
     </style>
+    <style>
+        .form-group.vat-box { display:block; background:#f0f9ff; border:1px solid #bae6fd; border-radius:6px; padding:5px 8px; }
+        .form-group.vat-box > label { display:block; margin-bottom:4px; white-space:normal; }
+        .vat-ctrl { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; justify-content:flex-start; }
+        .vat-opt { padding:2px 8px; border:1px solid #e2e8f0; border-radius:6px; background:#fff; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; margin:0; }
+        .vat-opt input[type=radio] { width:auto !important; height:auto !important; margin:0; }
+        .vat-ctrl input[type=number] { width:56px !important; }
+        .vat-opt.active { background:#e0f2fe; border-color:#0284c7; color:#075985; font-weight:bold; }
+        .vat-tag { font-weight:normal; }
+        .vat-tag.inc { color:#0369a1; font-weight:bold; }
+    </style>
     <style>#jobTicketPrintArea, #jobTicketPrintArea * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style>
 </head>
 <body>
@@ -709,7 +720,7 @@
 
 <div class="container">
     <div class="version-badge-row">
-        <div class="system-version-badge" title="v2.7.1: เปลี่ยนข้อความ Google Sheets → ฐานข้อมูล (Supabase) + ซ่อนช่องตั้งค่า Webhook ที่ไม่ใช้แล้ว | v2.7.0: ปุ่มเลือกการพิมพ์ติดสีค้างตามที่เลือก + แสดงค่าคลิกต่อแผ่น/รวม (หน้าเดียว/2 หน้า) | เครื่องแปลงหน่วย นิ้ว/ซม. → มม. | v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.7.1 — ระบบงานแผ่น Digital</div>
+        <div class="system-version-badge" title="v2.8.0: เลือก VAT นอก / VAT ใน + กำหนดอัตรา VAT ได้ — VAT ใน: ราคาที่คีย์ (ต่อดวง/ต่อแผ่น/ขั้นต่ำ/ค่าส่ง) ถือว่ารวม VAT แล้ว ระบบถอด VAT ออกให้ + แสดงราคาขายรวม VAT ต่อดวง/ต่อแผ่น | v2.7.1: เปลี่ยนข้อความ Google Sheets → ฐานข้อมูล (Supabase) + ซ่อนช่องตั้งค่า Webhook ที่ไม่ใช้แล้ว | v2.7.0: ปุ่มเลือกการพิมพ์ติดสีค้างตามที่เลือก + แสดงค่าคลิกต่อแผ่น/รวม (หน้าเดียว/2 หน้า) | เครื่องแปลงหน่วย นิ้ว/ซม. → มม. | v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.8.0 — ระบบงานแผ่น Digital</div>
     </div>
     <div class="main-tabs">
         <button type="button" class="tab-btn active" id="viewBtnCalc" onclick="showView('calc')">📄 ประเมินราคางานแผ่น Digital (Ricoh Pro C7200x)</button>
@@ -1135,19 +1146,27 @@
         </div>
 
         <div class="form-group">
-            <label>ราคาขั้นต่ำต่อ Job (บาท)</label>
+            <label>ราคาขั้นต่ำต่อ Job (บาท) <span class="vat-tag">(ไม่รวม VAT)</span></label>
             <input type="number" id="s_minPrice" value="0" oninput="calcSheet()">
         </div>
+        <div class="form-group vat-box">
+            <label>🧾 การคิด VAT <span class="hint-text" id="s_vatHint">ราคาที่คีย์ยังไม่รวม VAT ระบบบวก VAT เพิ่มให้</span></label>
+            <div class="vat-ctrl">
+                <label class="vat-opt"><input type="radio" name="s_vatMode" value="exclusive" checked onchange="calcSheet()"> VAT นอก</label>
+                <label class="vat-opt"><input type="radio" name="s_vatMode" value="inclusive" onchange="calcSheet()"> VAT ใน (รวม VAT แล้ว)</label>
+                <input type="number" id="s_vatRate" value="7" step="0.01" min="0" style="width:56px;" oninput="calcSheet()" title="อัตรา VAT (%)"><span style="font-size:0.78rem;">%</span>
+            </div>
+        </div>
         <div class="form-group">
-            <label>ค่าจัดส่ง (กรอกเอง บาท) <span class="hint-text">แยกจากราคาต่อดวง แต่ยังคิด VAT 7%</span></label>
+            <label>ค่าจัดส่ง (กรอกเอง บาท) <span class="hint-text" id="s_shipHint">แยกจากราคาต่อดวง แต่ยังคิด VAT</span></label>
             <input type="number" id="s_shipping" value="0.00" oninput="calcSheet()">
         </div>
         <div class="form-group" style="background:#fef08a; padding:6px 8px; border-radius:6px; border:1px solid #fde047; margin-top:6px;">
-            <label style="color:#854d0e; font-weight:bold;">🎯 ราคาขายต่อดวงที่ต้องการ (ไม่รวม VAT)</label>
+            <label style="color:#854d0e; font-weight:bold;">🎯 ราคาขายต่อดวงที่ต้องการ <span class="vat-tag">(ไม่รวม VAT)</span></label>
             <input type="number" id="s_overrideUnit" step="0.0001" value="" placeholder="เช่น 3.00 (เว้นว่างถ้าใช้ตามระบบ)" style="border-color:#ca8a04; font-weight:bold; color:#854d0e; width:175px;" oninput="calcSheet()">
         </div>
         <div class="form-group" style="background:#fef3c7; padding:6px 8px; border-radius:6px; border:1px solid #fcd34d; margin-top:6px;">
-            <label style="color:#92400e; font-weight:bold;">✍️ หรือคีย์ราคาขายต่อแผ่นเอง (ไม่รวม VAT)</label>
+            <label style="color:#92400e; font-weight:bold;">✍️ หรือคีย์ราคาขายต่อแผ่นเอง <span class="vat-tag">(ไม่รวม VAT)</span></label>
             <input type="number" id="s_overridePerSheet" step="0.01" value="" placeholder="เช่น 60.00 (คีย์เร็วๆ ทีละงาน)" style="border-color:#d97706; font-weight:bold; color:#92400e; width:175px;" oninput="calcSheet()">
         </div>
         <div class="warning-notice" id="s_overrideMinWarning"></div>
@@ -1171,11 +1190,13 @@
         <div class="highlight-green">
             <div class="result-row" id="s_resBlockRow" style="display:none; color:#5b21b6;"><span>รวมค่าบล็อกมีด (แยกบรรทัด เท่าทุน):</span><b id="s_resBlock">0.00 บาท</b></div>
             <div class="result-row"><span>ยอดก่อนภาษี (Subtotal สินค้า ไม่รวมส่ง):</span><b id="s_resSubtotal">0.00 บาท</b></div>
-            <div class="result-row"><span>ภาษีมูลค่าเพิ่ม (VAT 7%):</span><b id="s_resVatAmt">0.00 บาท</b></div>
+            <div class="result-row"><span id="s_resVatLabel">ภาษีมูลค่าเพิ่ม (VAT 7%):</span><b id="s_resVatAmt">0.00 บาท</b></div>
             <div class="result-row" id="s_resShippingRow" style="display:none;"><span>+ ค่าจัดส่ง (ก่อน VAT):</span><b id="s_resShipping">0.00 บาท</b></div>
             <div class="result-row" style="border-top:1px dashed #86efac; padding-top:4px; margin-top:4px;"><span>ยอดรวมสุทธิ (Grand Total รวมค่าส่ง):</span><b class="total-price" id="s_resNetTotal">0.00 บาท</b></div>
             <div class="result-row" style="margin-top:4px;"><span>ราคาขายต่อดวง (ไม่รวม VAT):</span><b class="unit-price" id="s_resSellPerUnit">0 บาท/ดวง</b></div>
             <div class="result-row"><span>ราคาขายต่อแผ่น (ไม่รวม VAT):</span><b class="unit-price" id="s_resSellPerSheet">0 บาท/แผ่น</b></div>
+            <div class="result-row" style="color:#0369a1;"><span>ราคาขายต่อดวง (รวม VAT):</span><b class="unit-price" id="s_resSellPerUnitInc" style="color:#0369a1;">0 บาท/ดวง</b></div>
+            <div class="result-row" style="color:#0369a1;"><span>ราคาขายต่อแผ่น (รวม VAT):</span><b class="unit-price" id="s_resSellPerSheetInc" style="color:#0369a1;">0 บาท/แผ่น</b></div>
             <div class="result-row" style="margin-top:6px; color:#15803d;"><span>กำไรสุทธิ (บาท):</span><b id="s_resProfit">0.00 บาท</b></div>
             <div class="result-row" style="color:#15803d; font-size:0.85rem;"><span>% กำไรจากยอดขาย (Margin):</span><b id="s_resProfitMargin">0 %</b></div>
             <div class="result-row" style="color:#0369a1; font-size:0.85rem;"><span>% กำไรจากต้นทุน (Markup):</span><b id="s_resProfitMarkup">0 %</b></div>
@@ -1357,8 +1378,8 @@
                 <th style="width:8%;">ลำดับ</th>
                 <th>รายการ / สเปกสินค้า</th>
                 <th style="width:15%;">จำนวน (ดวง)</th>
-                <th style="width:18%;">ราคา/หน่วย (ไม่รวม VAT)</th>
-                <th style="width:20%;">จำนวนเงินก่อน VAT (บาท)</th>
+                <th style="width:18%;" id="q_thUnit">ราคา/หน่วย (ไม่รวม VAT)</th>
+                <th style="width:20%;" id="q_thAmount">จำนวนเงินก่อน VAT (บาท)</th>
             </tr>
         </thead>
         <tbody>
@@ -1445,7 +1466,7 @@
                 <td style="text-align:right;" id="q_profitVal">0.00</td>
             </tr>
             <tr>
-                <td><b>รวมเป็นเงิน (Subtotal สินค้า):</b></td>
+                <td><b id="q_subtotalLabel">รวมเป็นเงิน (Subtotal สินค้า):</b></td>
                 <td style="text-align:right;" id="q_subtotal">0.00</td>
             </tr>
             <tr id="q_sellPerSheetRow" style="display:none; font-size:12px; color:#334155;">
@@ -1453,7 +1474,7 @@
                 <td style="text-align:right;" id="q_sellPerSheet">0.00</td>
             </tr>
             <tr>
-                <td><b>ภาษีมูลค่าเพิ่ม (VAT 7%):</b></td>
+                <td><b id="q_vatLabel">ภาษีมูลค่าเพิ่ม (VAT 7%):</b></td>
                 <td style="text-align:right;" id="q_vat">0.00</td>
             </tr>
             <tr id="q_shippingRow" style="display:none;">
@@ -1470,7 +1491,7 @@
     <div class="q-tier-box" id="q_tierBox" style="display:none;">
         <div class="q-tier-box-title">💰 ตารางราคาตามปริมาณสั่งซื้อ (Volume Pricing)</div>
         <table class="q-tier-price-table">
-            <thead><tr><th>ช่วงจำนวนสั่งซื้อ</th><th>ราคา/ดวง (ไม่รวม VAT)</th></tr></thead>
+            <thead><tr><th>ช่วงจำนวนสั่งซื้อ</th><th id="q_tierUnitTh">ราคา/ดวง (ไม่รวม VAT)</th></tr></thead>
             <tbody id="q_tierBody"></tbody>
         </table>
     </div>
@@ -1965,6 +1986,8 @@
             document.getElementById('s_margin').value = "43";
             document.getElementById('s_minPrice').value = "0";
             document.getElementById('s_shipping').value = "0.00";
+            document.querySelector('input[name="s_vatMode"][value="exclusive"]').checked = true;
+            document.getElementById('s_vatRate').value = "7";
             document.getElementById('s_overrideUnit').value = "";
             document.getElementById('s_overridePerSheet').value = "";
             document.querySelector('input[name="s_priceMode"][value="margin"]').checked = true;
@@ -2270,6 +2293,17 @@
         updateTierTable(mode);
     }
 
+    /* v2.8.0: VAT นอก / VAT ใน — div = ตัวหารสำหรับแปลงราคาที่คีย์ (VAT ใน) ให้เป็นราคาก่อน VAT */
+    function getSheetVat() {
+        const el = document.querySelector('input[name="s_vatMode"]:checked');
+        const mode = el && el.value === 'inclusive' ? 'inclusive' : 'exclusive';
+        let rate = parseFloat((document.getElementById('s_vatRate') || {}).value);
+        if (isNaN(rate) || rate < 0) rate = 7;
+        const r = rate / 100;
+        return { mode, rate, r, div: mode === 'inclusive' ? 1 + r : 1 };
+    }
+    let lastSheetVat = { mode: 'exclusive', rate: 7, r: 0.07, div: 1, shippingEx: 0 };
+
     function calculateSheetTier(qty) {
         const text = document.getElementById('s_resUp').innerText || '1';
         const bestUp = Math.max(1, parseInt((text.match(/^[0-9,]+/) || ['1'])[0].replace(/,/g,'')) || 1);
@@ -2295,9 +2329,10 @@
         const optFoil = document.getElementById('s_optFoil').checked;
         const foilPrice = parseFloat(document.getElementById('s_foilPrice').value) || 0;
         const margin = parseFloat(document.getElementById('s_margin').value) || 0;
-        const minPrice = parseFloat(document.getElementById('s_minPrice').value) || 0;
-        const override = parseFloat(document.getElementById('s_overrideUnit').value);
-        const overrideSheet = parseFloat(document.getElementById('s_overridePerSheet').value);
+        const vatT = getSheetVat();
+        const minPrice = (parseFloat(document.getElementById('s_minPrice').value) || 0) / vatT.div;
+        const override = parseFloat(document.getElementById('s_overrideUnit').value) / vatT.div;
+        const overrideSheet = parseFloat(document.getElementById('s_overridePerSheet').value) / vatT.div;
         const realSheets = Math.ceil(qty / bestUp);
         const totalSheets = realSheets + setup + waste;
         const paperCost = totalSheets * paperPrice;
@@ -2659,10 +2694,16 @@
         const fileFee = optFileFee ? (parseFloat(document.getElementById('s_fileFee').value) || 0) : 0;
 
         const margin = parseFloat(document.getElementById('s_margin').value) || 0;
-        const minPrice = parseFloat(document.getElementById('s_minPrice').value) || 0;
-        const shipping = parseFloat(document.getElementById('s_shipping').value) || 0;
-        const overrideUnitInput = parseFloat(document.getElementById('s_overrideUnit').value);
-        const overridePerSheetInput = parseFloat(document.getElementById('s_overridePerSheet').value);
+        // v2.8.0: VAT ใน = ราคาที่คีย์ (ขั้นต่ำ/ค่าส่ง/Override) รวม VAT แล้ว → หารออกให้เป็นราคาก่อน VAT ก่อนคำนวณ
+        const vatS = getSheetVat();
+        const minPriceInput = parseFloat(document.getElementById('s_minPrice').value) || 0;
+        const shippingInput = parseFloat(document.getElementById('s_shipping').value) || 0;
+        const minPrice = minPriceInput / vatS.div;
+        const shipping = shippingInput / vatS.div;
+        const overrideUnitRaw = parseFloat(document.getElementById('s_overrideUnit').value);
+        const overridePerSheetRaw = parseFloat(document.getElementById('s_overridePerSheet').value);
+        const overrideUnitInput = overrideUnitRaw / vatS.div;
+        const overridePerSheetInput = overridePerSheetRaw / vatS.div;
 
         let bestUp = 1;
         let bestCols = 1, bestRows = 1, bestW = w || 1, bestH = h || 1;
@@ -2857,12 +2898,24 @@
 
         // ค่าจัดส่งคิด VAT ด้วย (ถ้ามีการกรอก) แต่ไม่ถือเป็นส่วนหนึ่งของ "ราคาขายต่อดวง" ที่โชว์ลูกค้า
         const vatBase = subtotal + shipping;
-        const vatAmount = vatBase * 0.07;
+        const vatAmount = vatBase * vatS.r;
         const netTotalSales = vatBase + vatAmount; // ยอดสุทธิที่ลูกค้าต้องจ่ายจริง (สินค้า + ค่าจัดส่ง + VAT ของทั้งสองส่วน)
 
         const sellPerUnit = qty > 0 ? productSubtotal / qty : 0;
         const sellPerSheet = totalSheets > 0 ? productSubtotal / totalSheets : 0;
         const profit = subtotal - totalCost;
+        lastSheetVat = Object.assign({}, vatS, { shippingEx: shipping });
+        {
+            const inc = 1 + vatS.r, isInc = vatS.mode === 'inclusive';
+            const setT = (id, t) => { const e = document.getElementById(id); if (e) e.innerText = t; };
+            setT('s_resSellPerUnitInc', (sellPerUnit * inc).toFixed(4) + ' บาท/ดวง');
+            setT('s_resSellPerSheetInc', (sellPerSheet * inc).toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' บาท/แผ่น');
+            setT('s_resVatLabel', `ภาษีมูลค่าเพิ่ม (VAT ${vatS.rate}%${isInc ? ' · รวมอยู่ในราคาแล้ว' : ''}):`);
+            document.querySelectorAll('.vat-tag').forEach(e => { e.textContent = isInc ? '(รวม VAT แล้ว)' : '(ไม่รวม VAT)'; e.classList.toggle('inc', isInc); });
+            document.querySelectorAll('.vat-opt').forEach(l => { const rr = l.querySelector('input'); l.classList.toggle('active', !!(rr && rr.checked)); });
+            setT('s_vatHint', isInc ? `ราคาที่คีย์รวม VAT ${vatS.rate}% แล้ว ระบบถอด VAT ออกให้เอง` : `ราคาที่คีย์ยังไม่รวม VAT ระบบบวก VAT ${vatS.rate}% เพิ่มให้`);
+            setT('s_shipHint', isInc ? 'แยกจากราคาต่อดวง (คีย์ราคารวม VAT แล้ว)' : `แยกจากราคาต่อดวง แต่ยังคิด VAT ${vatS.rate}%`);
+        }
 
         const marginPercent = subtotal > 0 ? (profit / subtotal) * 100 : 0;
         const markupPercent = totalCost > 0 ? (profit / totalCost) * 100 : 0;
@@ -2892,14 +2945,14 @@
         // ป้ายกำกับที่มาของราคา — แสดงป้ายเดียวตาม priceSource จริงที่ระบบใช้ (กันโชว์ซ้อนกันตอน Override)
         let minNoticeTag = "", overrideNoticeTag = "", overrideSheetNoticeTag = "", ladderNoticeTag = "", marginNoticeTag = "";
         if (priceSource === 'overrideUnit') {
-            overrideNoticeTag = ` <span style="font-size:0.75rem; color:#ca8a04; font-weight:bold;">*(ราคา Override ดวงละ ${overrideUnitInput} บ. [ไม่รวม VAT])</span>`;
+            overrideNoticeTag = ` <span style="font-size:0.75rem; color:#ca8a04; font-weight:bold;">*(ราคา Override ดวงละ ${overrideUnitRaw} บ. [${vatS.mode === 'inclusive' ? 'รวม VAT' : 'ไม่รวม VAT'}])</span>`;
         } else if (priceSource === 'overrideSheet') {
-            overrideSheetNoticeTag = ` <span style="font-size:0.75rem; color:#92400e; font-weight:bold;">*(ราคา Override แผ่นละ ${overridePerSheetInput} บ. × ${totalSheets.toLocaleString()} แผ่น [ไม่รวม VAT])</span>`;
+            overrideSheetNoticeTag = ` <span style="font-size:0.75rem; color:#92400e; font-weight:bold;">*(ราคา Override แผ่นละ ${overridePerSheetRaw} บ. × ${totalSheets.toLocaleString()} แผ่น [${vatS.mode === 'inclusive' ? 'รวม VAT' : 'ไม่รวม VAT'}])</span>`;
         } else if (priceSource === 'minPrice') {
-            minNoticeTag = ` <span style="font-size:0.75rem; color:#dc2626; font-weight:normal;">*(คิดราคาขั้นต่ำ ${minPrice.toLocaleString()} บ.)</span>`;
+            minNoticeTag = ` <span style="font-size:0.75rem; color:#dc2626; font-weight:normal;">*(คิดราคาขั้นต่ำ ${minPriceInput.toLocaleString()} บ.${vatS.mode === 'inclusive' ? ' รวม VAT' : ''})</span>`;
         }
         if (isOverrideBelowMin) {
-            minNoticeTag += ` <span style="font-size:0.75rem; color:#dc2626; font-weight:bold;">⚠️ ต่ำกว่าราคาขั้นต่ำที่ตั้งไว้ (${minPrice.toLocaleString()} บ.)</span>`;
+            minNoticeTag += ` <span style="font-size:0.75rem; color:#dc2626; font-weight:bold;">⚠️ ต่ำกว่าราคาขั้นต่ำที่ตั้งไว้ (${minPriceInput.toLocaleString()} บ.)</span>`;
         }
 
         const ladderWarnEl = document.getElementById('s_ladderWarning');
@@ -3456,12 +3509,19 @@
             const s_splitSuffix = isSplitLayout ? ' | ✂️ แบ่งครึ่งแผ่น (มีเส้นตัดกลาง)' : '';
             const s_lamSuffix = document.getElementById('s_optLaminate').checked ? ' | ' + getSheetLamLabel() : '';
             document.getElementById('q_itemDetail').innerText = `สติ๊กเกอร์ชนิด: ${s_matLabel} | ขนาด: ${size} | คละ ${designs} แบบ${s_lamSuffix}${s_machineSuffix}${s_fileFeeSuffix}${s_splitSuffix}`;
+            // v2.8.0: VAT ใน → แสดงราคาในตารางรายการเป็นราคารวม VAT
+            const qVat = lastSheetVat || { mode: 'exclusive', rate: 7, r: 0.07 };
+            const qInc = qVat.mode === 'inclusive', qMul = qInc ? 1 + qVat.r : 1;
+            document.getElementById('q_thUnit').innerText = qInc ? 'ราคา/หน่วย (รวม VAT)' : 'ราคา/หน่วย (ไม่รวม VAT)';
+            document.getElementById('q_thAmount').innerText = qInc ? 'จำนวนเงินรวม VAT (บาท)' : 'จำนวนเงินก่อน VAT (บาท)';
+            document.getElementById('q_subtotalLabel').innerText = qInc ? 'มูลค่าสินค้าก่อน VAT:' : 'รวมเป็นเงิน (Subtotal สินค้า):';
+            document.getElementById('q_vatLabel').innerText = `ภาษีมูลค่าเพิ่ม (VAT ${qVat.rate}%)${qInc ? ' — รวมอยู่ในราคาแล้ว' : ''}:`;
             document.getElementById('q_itemQty').innerText = qty.toLocaleString();
-            document.getElementById('q_itemUnitPrice').innerText = unitPrice.toFixed(4);
-            document.getElementById('q_itemAmount').innerText = productAmount.toLocaleString('th-TH', {minimumFractionDigits:2});
+            document.getElementById('q_itemUnitPrice').innerText = (unitPrice * qMul).toFixed(4);
+            document.getElementById('q_itemAmount').innerText = (productAmount * qMul).toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
             const qRow2 = document.getElementById('q_itemRow2');
             if (blockChargeQ > 0) {
-                const bTxt = blockChargeQ.toLocaleString('th-TH', {minimumFractionDigits:2});
+                const bTxt = (blockChargeQ * qMul).toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
                 document.getElementById('q_item2Unit').innerText = bTxt;
                 document.getElementById('q_item2Amount').innerText = bTxt;
                 qRow2.style.display = 'table-row';
@@ -3482,7 +3542,7 @@
             document.getElementById('q_vat').innerText = vatAmt.toLocaleString('th-TH', {minimumFractionDigits:2});
             const q_shippingRow = document.getElementById('q_shippingRow');
             if (shippingVal > 0) {
-                document.getElementById('q_shipping').innerText = shippingVal.toLocaleString('th-TH', {minimumFractionDigits:2});
+                document.getElementById('q_shipping').innerText = (qVat.shippingEx || shippingVal).toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2});
                 q_shippingRow.style.display = 'table-row';
             } else {
                 q_shippingRow.style.display = 'none';
@@ -3544,7 +3604,10 @@
         const tierBody = document.getElementById('q_tierBody');
         const tierRows = lastTierRows[activeTab] || [];
         if (includeTierEl && includeTierEl.checked && tierRows.length) {
-            tierBody.innerHTML = tierRows.map(r => `<tr><td>${r.label}</td><td>${r.unit.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2})} บาท/ดวง</td></tr>`).join('');
+            const tVat = (activeTab === 'sheet' && lastSheetVat && lastSheetVat.mode === 'inclusive') ? lastSheetVat : null;
+            const tMul = tVat ? 1 + tVat.r : 1;
+            const tTh = document.getElementById('q_tierUnitTh'); if (tTh) tTh.innerText = tVat ? 'ราคา/ดวง (รวม VAT)' : 'ราคา/ดวง (ไม่รวม VAT)';
+            tierBody.innerHTML = tierRows.map(r => `<tr><td>${r.label}</td><td>${(r.unit * tMul).toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2})} บาท/ดวง</td></tr>`).join('');
             tierBox.style.display = 'block';
         } else {
             tierBody.innerHTML = '';
@@ -3609,9 +3672,11 @@
                    `💵 บวกกำไรจากต้นทุน: ${Number(marginInput).toFixed(2)} %\n` +
                    `🏷️ ราคาขายต่อดวง (ไม่รวม VAT, ไม่รวมค่าจัดส่ง): ${unit}\n` +
                    `🏷️ ราคาขายต่อแผ่น (ไม่รวม VAT): ${perSheet}\n` +
+                   `🏷️ ราคาขายต่อดวง (รวม VAT): ${document.getElementById('s_resSellPerUnitInc').innerText}\n` +
+                   `🏷️ ราคาขายต่อแผ่น (รวม VAT): ${document.getElementById('s_resSellPerSheetInc').innerText}\n` +
                    `------------------------------\n` +
                    `💰 ยอดก่อน VAT (สินค้า): ${subtotal}\n` +
-                   `📑 VAT 7%: ${vat}\n` +
+                   `📑 VAT ${lastSheetVat.rate}%${lastSheetVat.mode === 'inclusive' ? ' (VAT ใน รวมอยู่ในราคาแล้ว)' : ' (VAT นอก)'}: ${vat}\n` +
                    shippingLine +
                    `💎 ยอดรวมสุทธิ (รวมค่าจัดส่ง): ${net}\n` +
                    `📈 กำไรสุทธิ: ${profit} (Margin ${profitMargin} | Markup ${profitMarkup})`;
@@ -3957,6 +4022,8 @@
                 margin: document.getElementById('s_margin').value,
                 minPrice: document.getElementById('s_minPrice').value,
                 shipping: document.getElementById('s_shipping').value,
+                vatMode: getSheetVat().mode,
+                vatRate: document.getElementById('s_vatRate').value,
                 overrideUnit: document.getElementById('s_overrideUnit').value,
                 overridePerSheet: document.getElementById('s_overridePerSheet').value,
                 priceMode: document.querySelector('input[name="s_priceMode"]:checked').value,
@@ -4305,6 +4372,9 @@
             document.getElementById('s_margin').value = p.margin || '43';
             document.getElementById('s_minPrice').value = p.minPrice || '';
             document.getElementById('s_shipping').value = p.shipping || '';
+            // v2.8.0: งานเก่าที่ไม่มีค่า VAT → VAT นอก 7% (ราคาเท่าเดิม)
+            { const vm = document.querySelector(`input[name="s_vatMode"][value="${p.vatMode === 'inclusive' ? 'inclusive' : 'exclusive'}"]`); if (vm) vm.checked = true; }
+            document.getElementById('s_vatRate').value = (p.vatRate !== undefined && p.vatRate !== '') ? p.vatRate : '7';
             document.getElementById('s_overrideUnit').value = p.overrideUnit || '';
             document.getElementById('s_overridePerSheet').value = p.overridePerSheet || '';
 

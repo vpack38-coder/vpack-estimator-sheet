@@ -703,6 +703,15 @@
         .vat-tag { font-weight:normal; }
         .vat-tag.inc { color:#0369a1; font-weight:bold; }
     </style>
+    <style>
+        .std-size-box { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:-2px 0 6px; font-size:0.76rem; }
+        .std-size-title { color:#475569; font-weight:bold; margin-right:2px; }
+        .std-size-btn { padding:2px 7px; border:1px solid #cbd5e1; border-radius:5px; background:#fff; color:#334155; font-size:0.75rem; cursor:pointer; font-family:inherit; }
+        .std-size-btn:hover { background:#f1f5f9; }
+        .std-size-btn.active { background:#7c3aed; border-color:#6d28d9; color:#fff; font-weight:bold; }
+        .std-size-btn.std-rot { background:#f8fafc; color:#0369a1; border-color:#bae6fd; }
+        .std-size-note { color:#7c3aed; font-weight:bold; }
+    </style>
     <style>#jobTicketPrintArea, #jobTicketPrintArea * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style>
 </head>
 <body>
@@ -720,7 +729,7 @@
 
 <div class="container">
     <div class="version-badge-row">
-        <div class="system-version-badge" title="v2.8.0: เลือก VAT นอก / VAT ใน + กำหนดอัตรา VAT ได้ — VAT ใน: ราคาที่คีย์ (ต่อดวง/ต่อแผ่น/ขั้นต่ำ/ค่าส่ง) ถือว่ารวม VAT แล้ว ระบบถอด VAT ออกให้ + แสดงราคาขายรวม VAT ต่อดวง/ต่อแผ่น | v2.7.1: เปลี่ยนข้อความ Google Sheets → ฐานข้อมูล (Supabase) + ซ่อนช่องตั้งค่า Webhook ที่ไม่ใช้แล้ว | v2.7.0: ปุ่มเลือกการพิมพ์ติดสีค้างตามที่เลือก + แสดงค่าคลิกต่อแผ่น/รวม (หน้าเดียว/2 หน้า) | เครื่องแปลงหน่วย นิ้ว/ซม. → มม. | v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.8.0 — ระบบงานแผ่น Digital</div>
+        <div class="system-version-badge" title="v2.9.0: ปุ่มขนาดมาตรฐาน (A3 A4 A5 A6 A7 B5 นามบัตร โปสการ์ด 4×6) กดแล้วใส่ขนาดชิ้นงานให้ + สลับแนวตั้ง/นอน | v2.8.0: เลือก VAT นอก / VAT ใน + กำหนดอัตรา VAT ได้ — VAT ใน: ราคาที่คีย์ (ต่อดวง/ต่อแผ่น/ขั้นต่ำ/ค่าส่ง) ถือว่ารวม VAT แล้ว ระบบถอด VAT ออกให้ + แสดงราคาขายรวม VAT ต่อดวง/ต่อแผ่น | v2.7.1: เปลี่ยนข้อความ Google Sheets → ฐานข้อมูล (Supabase) + ซ่อนช่องตั้งค่า Webhook ที่ไม่ใช้แล้ว | v2.7.0: ปุ่มเลือกการพิมพ์ติดสีค้างตามที่เลือก + แสดงค่าคลิกต่อแผ่น/รวม (หน้าเดียว/2 หน้า) | เครื่องแปลงหน่วย นิ้ว/ซม. → มม. | v2.6.0: ประวัติ: กดหัวตารางเพื่อเรียง (วันที่/ประเภท/ชื่องาน/รหัสกระดาษ/ขนาด/จำนวน/ยอด/กำไร/สถานะ) + ช่องค้นหา | v2.5.0: คีย์จำนวนดวงเอง (AI) ระบบหมุนดวงให้เองถ้าวางได้มากกว่า + บอกจำนวนที่วางได้จริง | รายงานพิมพ์เน้นสี ต้นทุน(แดง)/ราคาขาย(เขียว)/กำไร(ฟ้า) | เลือกพิมพ์ตารางเทียบช่วงราคาในใบ Job Ticket/ใบสรุปต้นทุน | v2.4.3: เพิ่ม favicon ม่วง (แผ่นมีดวงสติ๊กเกอร์) | v2.4.2: เคลือบหน้าเดียว/2 หน้า + เลือกเงา/ด้าน | v2.4.1: บล็อกของบริษัท คิดค่าเสื่อมต่อแผ่น (ค่าเริ่มต้น) | v2.4.0: เพิ่มวิธีตัดแบบปั๊มไดคัทป้อนมือ (บล็อกมีด) + ค่าบล็อกแยกบรรทัด | v2.3.0: หน้าจอกระชับ 3 ขั้น + แถบสรุปราคา + แท็บประวัติแยก + ปุ่มประเภทงาน/บวกกำไร 43 + ลบประวัติใน Sheet ด้วย + ไม่ปนงานม้วน">V-Pack Estimator v2.9.0 — ระบบงานแผ่น Digital</div>
     </div>
     <div class="main-tabs">
         <button type="button" class="tab-btn active" id="viewBtnCalc" onclick="showView('calc')">📄 ประเมินราคางานแผ่น Digital (Ricoh Pro C7200x)</button>
@@ -827,6 +836,19 @@
                 <input type="number" id="s_w" value="0" oninput="calcSheet()">
                 <input type="number" id="s_h" value="0" oninput="calcSheet()">
             </div>
+        </div>
+        <div class="std-size-box" id="stdSizeBox">
+            <span class="std-size-title">📐 ขนาดมาตรฐาน:</span>
+            <button type="button" class="std-size-btn" data-w="297" data-h="420" onclick="applyStdSize(this)" title="297 × 420 มม.">A3</button>
+            <button type="button" class="std-size-btn" data-w="210" data-h="297" onclick="applyStdSize(this)" title="210 × 297 มม.">A4</button>
+            <button type="button" class="std-size-btn" data-w="148" data-h="210" onclick="applyStdSize(this)" title="148 × 210 มม. (ครึ่ง A4)">A5</button>
+            <button type="button" class="std-size-btn" data-w="105" data-h="148" onclick="applyStdSize(this)" title="105 × 148 มม. (ครึ่ง A5 / โปสการ์ด)">A6</button>
+            <button type="button" class="std-size-btn" data-w="74" data-h="105" onclick="applyStdSize(this)" title="74 × 105 มม. (ครึ่ง A6)">A7</button>
+            <button type="button" class="std-size-btn" data-w="182" data-h="257" onclick="applyStdSize(this)" title="182 × 257 มม. (B5 แบบญี่ปุ่น JIS)">B5</button>
+            <button type="button" class="std-size-btn" data-w="90" data-h="55" onclick="applyStdSize(this)" title="90 × 55 มม. (นามบัตรมาตรฐานไทย)">นามบัตร 9×5.5</button>
+            <button type="button" class="std-size-btn" data-w="101.6" data-h="152.4" onclick="applyStdSize(this)" title="4 × 6 นิ้ว = 101.6 × 152.4 มม.">โปสการ์ด 4×6″</button>
+            <button type="button" class="std-size-btn std-rot" onclick="swapStdOrientation()" title="สลับกว้าง ↔ สูง">🔄 ตั้ง/นอน</button>
+            <span class="std-size-note" id="stdSizeNote"></span>
         </div>
         <details class="unit-conv" id="unitConvBox">
             <summary>📏 เครื่องแปลงหน่วย นิ้ว / ซม. → มม.</summary>
@@ -4767,6 +4789,42 @@ const POLICY_MIN_MARGIN_PCT = 30; // นโยบาย Margin ขั้นต�
         calcSheet();
     };
     try { syncPrintUI(); } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v2.9.0: ปุ่มขนาดมาตรฐาน ===== */
+(function () {
+    const g = id => document.getElementById(id);
+    window.applyStdSize = function (btn) {
+        const shapeEl = g('s_shape');
+        if (shapeEl && shapeEl.value !== 'rect') { shapeEl.value = 'rect'; try { toggleShapeInputs('sheet'); } catch (e) {} }
+        g('s_w').value = btn.dataset.w;
+        g('s_h').value = btn.dataset.h;
+        if (g('s_radius')) g('s_radius').value = btn.textContent.indexOf('นามบัตร') > -1 ? (g('s_radius').value || 0) : 0;
+        calcSheet();
+    };
+    window.swapStdOrientation = function () {
+        const w = g('s_w').value, h = g('s_h').value;
+        g('s_w').value = h; g('s_h').value = w;
+        calcSheet();
+    };
+    function syncStd() {
+        const w = parseFloat(g('s_w').value) || 0, h = parseFloat(g('s_h').value) || 0;
+        const isRect = !g('s_shape') || g('s_shape').value === 'rect';
+        let hit = null;
+        document.querySelectorAll('.std-size-btn[data-w]').forEach(b => {
+            const bw = parseFloat(b.dataset.w), bh = parseFloat(b.dataset.h);
+            const on = isRect && ((Math.abs(w - bw) < 0.05 && Math.abs(h - bh) < 0.05) || (Math.abs(w - bh) < 0.05 && Math.abs(h - bw) < 0.05));
+            b.classList.toggle('active', on); if (on) hit = b;
+        });
+        const note = g('stdSizeNote');
+        if (note) note.textContent = hit ? `${hit.textContent.replace('″', ' นิ้ว')} ${w > h ? 'แนวนอน' : 'แนวตั้ง'} ${w} × ${h} มม.` : '';
+    }
+    if (typeof calcSheet === 'function') {
+        const _c = calcSheet;
+        window.calcSheet = calcSheet = function () { const r = _c.apply(this, arguments); try { syncStd(); } catch (e) {} return r; };
+    }
+    try { syncStd(); } catch (e) {}
 })();
 </script>
 </body>
